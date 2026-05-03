@@ -74,7 +74,9 @@ function AuthPage() {
   }
 
   const submitButtonTone =
-    mode === "login" ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-primary text-primary-foreground";
+    mode === "login"
+      ? "bg-blue-600 text-white hover:bg-blue-700"
+      : "bg-primary text-primary-foreground";
 
   return (
     <div className="grid min-h-screen bg-background text-foreground lg:grid-cols-[1.05fr_0.95fr]">
