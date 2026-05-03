@@ -7,6 +7,9 @@ describe("cn", () => {
   });
 
   it("handles conditional class names", () => {
-    expect(cn("base", false && "hidden", true && "block")).toBe("base block");
+    const shouldHide = "hidden".length === 0;
+    const shouldShow = "block".length > 0;
+
+    expect(cn("base", shouldHide && "hidden", shouldShow && "block")).toBe("base block");
   });
 });
