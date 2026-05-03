@@ -2,11 +2,28 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ACTIVITIES, fmtDuration, weeklyStats, type Sport } from "@/lib/mock-data";
 import { AppShell } from "@/components/AppShell";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, PieChart, Pie, Cell, Legend } from "recharts";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+} from "recharts";
 import { SportBadge } from "@/components/SportBadge";
 
 export const Route = createFileRoute("/training")({
-  head: () => ({ meta: [{ title: "Training Log — Stride" }, { name: "description", content: "All your activities, week by week." }] }),
+  head: () => ({
+    meta: [
+      { title: "Training Log — Stride" },
+      { name: "description", content: "All your activities, week by week." },
+    ],
+  }),
   component: Training,
 });
 
@@ -26,13 +43,21 @@ function Training() {
   const sportBreakdown = useMemo(() => {
     const map = new Map<Sport, number>();
     my.forEach((a) => map.set(a.sport, (map.get(a.sport) ?? 0) + a.distanceKm));
-    return Array.from(map.entries()).map(([s, km]) => ({ name: s, value: Math.round(km * 10) / 10 }));
+    return Array.from(map.entries()).map(([s, km]) => ({
+      name: s,
+      value: Math.round(km * 10) / 10,
+    }));
   }, [my]);
 
   const filtered = sport === "All" ? my : my.filter((a) => a.sport === sport);
   const totals = filtered.reduce(
-    (acc, a) => ({ km: acc.km + a.distanceKm, time: acc.time + a.movingSeconds, elev: acc.elev + a.elevationM, count: acc.count + 1 }),
-    { km: 0, time: 0, elev: 0, count: 0 }
+    (acc, a) => ({
+      km: acc.km + a.distanceKm,
+      time: acc.time + a.movingSeconds,
+      elev: acc.elev + a.elevationM,
+      count: acc.count + 1,
+    }),
+    { km: 0, time: 0, elev: 0, count: 0 },
   );
 
   return (
@@ -56,9 +81,26 @@ function Training() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeks}>
                 <CartesianGrid stroke="var(--border)" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} width={32} />
-                <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }} />
+                <XAxis
+                  dataKey="label"
+                  tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={32}
+                />
+                <Tooltip
+                  contentStyle={{
+                    background: "var(--surface)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 8,
+                    fontSize: 12,
+                  }}
+                />
                 <Bar dataKey="km" fill="var(--primary)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -69,12 +111,26 @@ function Training() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={sportBreakdown} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} paddingAngle={3}>
+                <Pie
+                  data={sportBreakdown}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={50}
+                  outerRadius={80}
+                  paddingAngle={3}
+                >
                   {sportBreakdown.map((entry) => (
                     <Cell key={entry.name} fill={SPORT_COLORS[entry.name as Sport]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }} />
+                <Tooltip
+                  contentStyle={{
+                    background: "var(--surface)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 8,
+                    fontSize: 12,
+                  }}
+                />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
               </PieChart>
             </ResponsiveContainer>
@@ -90,7 +146,9 @@ function Training() {
               key={s}
               onClick={() => setSport(s)}
               className={`px-3 py-1.5 text-xs rounded ${
-                sport === s ? "bg-surface text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                sport === s
+                  ? "bg-surface text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {s}
@@ -114,18 +172,28 @@ function Training() {
           <tbody>
             {filtered.map((a) => (
               <tr key={a.id} className="border-t border-border hover:bg-surface-2">
-                <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{new Date(a.date).toLocaleDateString()}</td>
-                <td className="px-4 py-3">
-                  <a href={`/activity/${a.id}`} className="hover:text-primary font-medium">{a.title}</a>
+                <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                  {new Date(a.date).toLocaleDateString()}
                 </td>
-                <td className="px-4 py-3"><SportBadge sport={a.sport} /></td>
+                <td className="px-4 py-3">
+                  <a href={`/activity/${a.id}`} className="hover:text-primary font-medium">
+                    {a.title}
+                  </a>
+                </td>
+                <td className="px-4 py-3">
+                  <SportBadge sport={a.sport} />
+                </td>
                 <td className="px-4 py-3 text-right font-mono">{a.distanceKm.toFixed(2)}</td>
                 <td className="px-4 py-3 text-right font-mono">{fmtDuration(a.movingSeconds)}</td>
                 <td className="px-4 py-3 text-right font-mono">{a.elevationM} m</td>
               </tr>
             ))}
             {filtered.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">No activities for this filter.</td></tr>
+              <tr>
+                <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
+                  No activities for this filter.
+                </td>
+              </tr>
             )}
           </tbody>
         </table>
